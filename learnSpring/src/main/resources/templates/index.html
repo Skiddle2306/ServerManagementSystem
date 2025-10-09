@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .user-info p {
+      margin: 6px 0;
+      color: #333;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background: #eaeaea;
+    }
+
+    tr:hover {
+      background: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome, <span id="username"></span> 👋</h1>
+
+    <!-- User Info -->
+    <div class="card user-info">
+      <h2>User Details</h2>
+      <p><strong>Name:</strong> <span id="name"></span></p>
+      <p><strong>Roll No:</strong> <span id="rollNo"></span></p>
+      <p><strong>Course:</strong> <span id="course"></span></p>
+    </div>
+
+    <!-- Marks Table -->
+    <div class="card">
+      <h2>Your Marks</h2>
+      <table id="marksTable">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Data will be added dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Example user data (can be fetched from API or database)
+    const user = {
+      name: "John Doe",
+      rollNo: "A12345",
+      course: "Computer Science",
+      marks: [
+        { subject: "Mathematics", score: 85 },
+        { subject: "Physics", score: 78 },
+        { subject: "Chemistry", score: 92 },
+        { subject: "English", score: 88 }
+      ]
+    };
+
+    // Fill user details
+    document.getElementById("username").textContent = user.name;
+    document.getElementById("name").textContent = user.name;
+    document.getElementById("rollNo").textContent = user.rollNo;
+    document.getElementById("course").textContent = user.course;
+
+    // Populate marks table
+    const marksTable = document.getElementById("marksTable").querySelector("tbody");
+    user.marks.forEach(mark => {
+      const row = document.createElement("tr");
+      row.innerHTML = `<td>${mark.subject}</td><td>${mark.score}</td>`;
+      marksTable.appendChild(row);
+    });
+  </script>
+</body>
+</html>
