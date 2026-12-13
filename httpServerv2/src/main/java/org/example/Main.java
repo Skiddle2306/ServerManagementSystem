@@ -16,7 +16,7 @@ import java.util.Scanner;
 public class Main {
     private static String jdbcURL = "jdbc:postgresql://localhost:5432/httpserver";
     private static String username = "postgres";
-    private static String password = "***REMOVED***";
+    private static String password = System.getenv("DB_PASSWORD");
     private static HashMap<String,String> session=new HashMap<>();//session id and username
     private static Connection connection;
     public static void main(String[] args){

@@ -11,7 +11,7 @@ public class sendResponse {
     public static void main(String[] args){
         String jdbcURL = "jdbc:postgresql://localhost:5432/httpserver";
         String username = "postgres";
-        String password = "***REMOVED***";
+        String password = System.getenv("DB_PASSWORD");
 
         try {
             // Load the PostgreSQL JDBC driver
